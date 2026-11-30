@@ -1,17 +1,5 @@
-{
-  "name": "Ledger",
-  "short_name": "Ledger",
-  "id": "./",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#F3F4F8",
-  "theme_color": "#F3F4F8",
-  "description": "Personal budget tracker backed by your Google Sheet.",
-  "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
-}
+"name": "Ledger",
+"short_name": "Ledger",
+"display": "standalone",
+"start_url": "./",
+"scope": "./"

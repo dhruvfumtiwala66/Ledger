@@ -92,6 +92,33 @@
 })();
 </script>
 </head><body>
+<div id="lx-load" role="progressbar" aria-label="Opening Ledger" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><style>
+#lx-load{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#F3F4F8;color:#0E1220;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;transition:opacity .22s ease;touch-action:none}
+#lx-load.d{background:#0A0E15;color:#EEF1F8}
+#lx-load.out{opacity:0;pointer-events:none}
+#lx-load .n{font-size:46px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+#lx-load .n small{font-size:20px;font-weight:500;margin-left:2px;opacity:.55}
+#lx-load .b{width:120px;height:3px;border-radius:3px;background:currentColor;opacity:.14;overflow:hidden;position:relative}
+#lx-load .b i{position:absolute;left:0;top:0;bottom:0;width:100%;background:currentColor;transform-origin:left;transform:scaleX(0)}
+</style><div class="n"><span id="lx-n">0</span><small>%</small></div><div class="b"><i id="lx-b"></i></div></div>
+<script>
+/* Opening screen: counts 0 to 100 while Ledger starts, then fades away. */
+(function(){
+  var el=document.getElementById('lx-load'),n=document.getElementById('lx-n'),b=document.getElementById('lx-b');if(!el)return;
+  try{var c=JSON.parse(localStorage.getItem('ledger.view.v1')||'null')||{};var dk=c.theme==='dark'||(c.theme!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(dk)el.classList.add('d');}catch(e){}
+  var t0=Date.now(),p=0,done=false,fin=false;
+  function paint(){var v=Math.round(p);n.textContent=v;b.style.transform='scaleX('+(p/100)+')';el.setAttribute('aria-valuenow',v);}
+  function tick(){
+    if(fin)return;
+    if(done){p+=Math.max(2.5,(100-p)*.28);}else{var t=Date.now()-t0;var target=92*(1-Math.exp(-t/900));if(p<target)p+=Math.max(.4,(target-p)*.18);}
+    if(p>=100){p=100;paint();fin=true;setTimeout(function(){el.classList.add('out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},260);},160);return;}
+    paint();requestAnimationFrame(tick);
+  }
+  window.__lxDone=function(){done=true;};
+  setTimeout(function(){done=true;},6000);
+  requestAnimationFrame(tick);
+})();
+</script>
 <title>Ledger</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
 <style>
@@ -1147,13 +1174,13 @@ body{padding-block:6px 104px}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script id="seed" type="application/json">{"cats":["Transportation - Bus","Life - Education","Food - Groceries","Food - Packaged Food","Food - Dining Out","Life - Clothing","Home - Household Supplies","Life - Gifts","Home - Electronics","Entertainment - Movies","Home - Furniture","Home - Household Machines","Life - India","Life - Medical Expenses","Life - Footwear","Transportation - Car","Life - Parcels","Electronics - Anti Virus","Utilities - Water","Liquor","Transportation - Train","Entertainment - Games","Home - Maintenance","Life - Other","Transportation - Parking","Transportation - Gas","Entertainment - Others","Life - Donation","Life - Shein","Life - Souvenir","Transportation - Other","Transportation - Flight","Transportation - Hotel","Utilities - Electricity","Life - Makeup & Skincare","Life - Grooming","Utilities - Phone","Transportation - Taxi","Food - Coffee","Utilities - TV","Life - Membership","Life - Business","Life - Credit Card Fees","Life - Bank Account Fees","Home - Mortgage","Life - Insurance","Home - Rent","Life - Charity","Life - Investments","Utilities - Internet (Wi-Fi)","Utilities - Heat","Home - Taxes","Home - Insurance","Utilities - Rental Equipment"],"ED":[],"MED":[],"ID":[],"lists":{"cats":["Electronics - Anti Virus","Entertainment - Games","Entertainment - Movies","Entertainment - Others","Food - Coffee","Food - Dining Out","Food - Groceries","Food - Packaged Food","Home - Electronics","Home - Furniture","Home - Household Machines","Home - Household Supplies","Home - Insurance","Home - Maintenance","Home - Mortgage","Home - Rent","Home - Taxes","Life - Bank Account Fees","Life - Business","Life - Charity","Life - Clothing","Life - Credit Card Fees","Life - Donation","Life - Education","Life - Footwear","Life - Gifts","Life - Grooming","Life - India","Life - Insurance","Life - Investments","Life - Makeup & Skincare","Life - Medical Expenses","Life - Membership","Life - Other","Life - Parcels","Life - Shein","Life - Souvenir","Liquor","Transportation - Bus","Transportation - Car","Transportation - Flight","Transportation - Gas","Transportation - Hotel","Transportation - Other","Transportation - Parking","Transportation - Taxi","Transportation - Train","Utilities - Electricity","Utilities - Heat","Utilities - Internet (Wi-Fi)","Utilities - Phone","Utilities - Rental Equipment","Utilities - TV","Utilities - Water"],"pays":[],"units":["G - Grams","KG - Kilograms","L - Liters","ML - Milliliters","P - Pieces","Pe - Persons"],"cos":[],"people":[],"reps":["Monthly","Bi-weekly"]},"edTotal":0}</script>
-<script>(function(){requestAnimationFrame(function(){requestAnimationFrame(function(){window.__fs=Math.round(performance.now())})});try{if(location.hash)return;var raw=localStorage.getItem('ledger.snap.v1');if(!raw)return;var s=JSON.parse(raw),d=new Date();if(s.v!==2||s.ym!==d.getFullYear()+'-'+(d.getMonth()+1)||s.cfg!==(localStorage.getItem('ledger.view.v1')||''))return;var r=document.documentElement,a=document.getElementById('app'),n=document.getElementById('nav');for(var k in s.at)r.setAttribute(k,s.at[k]);for(var j in s.aa)if(s.aa[j]!=null)a.setAttribute(j,s.aa[j]);a.innerHTML=s.app;n.innerHTML=s.nav;a.classList.add('snap');window.__q=0;document.addEventListener('click',function(e){if(window.__live)return;var b=e.target.closest&&e.target.closest('#nav button');if(!b)return;e.preventDefault();e.stopPropagation();var t=[].slice.call(document.querySelectorAll('#nav > button:not(.fab)'));window.__q=b.classList.contains('fab')?'add':t.indexOf(b)+1;b.style.opacity='.55';},true);window.__snap=1;}catch(e){}})();</script>
+<script>(function(){requestAnimationFrame(function(){requestAnimationFrame(function(){window.__fs=Math.round(performance.now())})});try{if(location.hash)return;try{var hc=JSON.parse(localStorage.getItem('ledger.view.v1')||'null');if(hc&&hc.home&&hc.home!=='tx')return}catch(e){}var raw=localStorage.getItem('ledger.snap.v1');if(!raw)return;var s=JSON.parse(raw),d=new Date();if(s.v!==2||s.ym!==d.getFullYear()+'-'+(d.getMonth()+1)||s.cfg!==(localStorage.getItem('ledger.view.v1')||''))return;var r=document.documentElement,a=document.getElementById('app'),n=document.getElementById('nav');for(var k in s.at)r.setAttribute(k,s.at[k]);for(var j in s.aa)if(s.aa[j]!=null)a.setAttribute(j,s.aa[j]);a.innerHTML=s.app;n.innerHTML=s.nav;a.classList.add('snap');window.__q=0;document.addEventListener('click',function(e){if(window.__live)return;var b=e.target.closest&&e.target.closest('#nav button');if(!b)return;e.preventDefault();e.stopPropagation();var t=[].slice.call(document.querySelectorAll('#nav > button:not(.fab)'));window.__q=b.classList.contains('fab')?'add':t.indexOf(b)+1;b.style.opacity='.55';},true);window.__snap=1;}catch(e){}})();</script>
 <script>
 (function () {
   'use strict';
   var SEED = JSON.parse(document.getElementById('seed').textContent);
   var LS = 'ledger.view.v1';
-  var DEF = { theme: 'system', style: 'pilltint', density: 'comfortable', group: 'day', cents: true, start: 'ALL', showCat: true, showQty: true, showPay: true, form: 'inplace', palette: 'default', haptics: true, motion: 'system', speed: 'normal', thumb: false, txScale: 0.88, dashScale: 0.92, manageScale: 1, formScale: 0.92, gcolors: {} };
+  var DEF = { theme: 'system', style: 'pilltint', density: 'comfortable', group: 'day', cents: true, start: 'ALL', home: 'tx', showCat: true, showQty: true, showPay: true, form: 'inplace', palette: 'default', haptics: true, motion: 'system', speed: 'normal', thumb: false, txScale: 0.88, dashScale: 0.92, manageScale: 1, formScale: 0.92, gcolors: {} };
   var LISTS = [
     { k: 'cats', label: 'Categories', one: 'category' }, { k: 'pays', label: 'Payment types', one: 'payment type' },
     { k: 'units', label: 'Units', one: 'unit' }, { k: 'cos', label: 'Companies', one: 'company' },
@@ -1201,6 +1228,7 @@ body{padding-block:6px 104px}
   };
   try { var saved = JSON.parse(localStorage.getItem(LS) || 'null'); if (saved) Object.assign(state.cfg, saved); } catch (e) {}
   state.tab = state.cfg.start;
+  state.view = { tx: 1, overview: 1, manage: 1 }[state.cfg.home] ? state.cfg.home : 'tx';
   LISTS.forEach(function (l) { state.lists[l.k] = SEED.lists[l.k].slice(); state.renames[l.k] = {}; });
   var UNIT_FULL = {};
   SEED.lists.units.forEach(function (u) { UNIT_FULL[u.split(' - ')[0]] = u; });
@@ -2928,6 +2956,10 @@ body{padding-block:6px 104px}
     var lookCard = h('div', { class: 'card' }, acc('look', 'Appearance', cap(c.theme), [
       h('div', { class: 'lhead', style: 'padding-top:4px' }, 'Light or dark'),
       segBtns([['system', 'System'], ['light', 'Light'], ['dark', 'Dark']], c.theme, function (v) { setCfg('theme', v); }, 'Theme'),
+      h('div', { class: 'lhead' }, 'Start page'),
+      segBtns([['tx', 'Transactions'], ['overview', 'Overview'], ['manage', 'Manage']], c.home || 'tx', function (v) { setCfg('home', v); }, 'Start page'),
+      (c.home || 'tx') === 'tx' ? h('div', { class: 'lhead' }, 'Transactions open on') : null,
+      (c.home || 'tx') === 'tx' ? segBtns([['ALL', 'All'], ['ED', 'ED'], ['MED', 'MED'], ['ID', 'ID']], c.start, function (v) { state.tabTouched = false; setCfg('start', v); state.tab = v; render(); }, 'Transactions tab') : null,
       h('div', { class: 'lhead' }, 'Comfort'),
       tog('Month and totals at the bottom', 'thumb', 'Easier to reach with one hand'),
       h('div', { class: 'lhead' }, 'Animation speed'),
@@ -3668,6 +3700,7 @@ body{padding-block:6px 104px}
     }, function () {});
   });
     idleRun(function () { try { hints('ED'); hints('MED'); } catch (e) {} });
+    try { if (window.__lxDone) window.__lxDone(); } catch (e) {}
     window.__live = true; var q0 = window.__q; if (q0) { window.__q = 0; if (q0 === 'add') showAdd(false); else { var nb = document.querySelectorAll('#nav > button:not(.fab)')[q0 - 1]; if (nb) nb.click(); } }
   }
   if (window.__snap) { requestAnimationFrame(function () { setTimeout(bootOnce, 0); }); setTimeout(bootOnce, 600); } else bootOnce();
